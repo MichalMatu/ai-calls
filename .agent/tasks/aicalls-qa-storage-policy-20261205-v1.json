@@ -1,0 +1,18 @@
+{
+  "id": "aicalls-qa-storage-policy-20261205-v1",
+  "dedupe_key": "ai-calls:main:qa:workspace-storage-policy",
+  "dedupe_revision": 1,
+  "agent_binding": "c25f88c0-4682-414c-8062-c47fa4034cb0",
+  "mode": "commands",
+  "work_branch": "main",
+  "allow_write": true,
+  "resources": [],
+  "output_policy": "stream",
+  "command_timeout": 120,
+  "idle_timeout": 90,
+  "task_timeout": 300,
+  "memory_limit_mb": 1024,
+  "commands": [
+    "set -e\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = 0b335324093de84056c5f79143a6bf25fbc1143e\ntest \"$(git ls-remote origin refs/heads/main | cut -f1)\" = 0b335324093de84056c5f79143a6bf25fbc1143e\npython3 -B - <<'PY'\nfrom pathlib import Path\np=Path(\"AGENTS.md\")\ns=p.read_text()\nassert \"## QA workspace and storage policy\" not in s\np.write_text(s.rstrip()+\"\\n\"+\"\\n## QA workspace and storage policy\\n\\n- Reuse the registered managed checkout, compatible incremental build directories, host Gradle/package-manager stores and SDKs. Never create per-test checkout clones or archive full QA workspaces, including after failed tests; no copies of `.git`, dependency trees or reproducible builds as routine evidence.\\n- Keep exact source SHA, selected checks, outcome, necessary redacted diagnostics and unique unpublished work. Remove only disposable test outputs after descendants exit and durable evidence exists, regardless of outcome.\\n- Preserve explicitly authorized private call evidence, required releases and rollback state; keep personal data, WAV files and keys out of Git and logs. Do not clean active work or an owner's checkout.\\n- No additional cache manager, archive manager or scheduled cleanup service.\\n\")\nPY\ngit diff --check\ntest \"$(git diff --name-only)\" = AGENTS.md\ngit diff -- AGENTS.md\ngit add -- AGENTS.md\ngit commit -m \"docs: prohibit full QA workspace archives\"\ngit push origin HEAD:refs/heads/main\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = \"$(git ls-remote origin refs/heads/main | cut -f1)\"\ngit log -1 --format='PUBLISHED %H %s'"
+  ]
+}
