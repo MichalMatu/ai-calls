@@ -71,7 +71,7 @@ class AntiFrictionGateTest(TestCase):
                 file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_text((ROOT / name).read_text(encoding="utf-8"), encoding="utf-8")
             current = root / "docs/PROJECT.md"
-            current.write_text(current.read_text(encoding="utf-8").replace("## Preview release work", "## Legacy"))
+            current.write_text(current.read_text(encoding="utf-8").replace("## First MVP release and QA scope", "## Legacy"))
             errors = audit(root)
-            self.assertTrue(any("docs/PROJECT.md" in error and "## Preview release work" in error
+            self.assertTrue(any("docs/PROJECT.md" in error and "## First MVP release and QA scope" in error
                                 for error in errors), errors)

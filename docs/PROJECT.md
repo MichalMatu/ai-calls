@@ -1,34 +1,29 @@
 # AI Calls 0.2.3 — first MVP release
 
-The supported setup is GSM on Samsung S22+ (SM-S906B) with Android 16. The main package provides Wireless ADB and GSM audio. The separate `.s8lab` package is for developer checks.
+GSM on Samsung S22+ (SM-S906B), Android 16. Main APK: Wireless ADB and GSM audio; separate .s8lab developer APK.
 
 ## Changes in 0.2.3
 
-- Pair Wireless ADB on the phone from the main APK. Reply with the pairing code in the notification shade and start GSM audio from the app.
-- Follow ordered steps for the Phone app role, permissions, GSM audio and SIM selection.
-- Switch the interface and new conversations between English and Polish. English is the default.
-- Follow the illustrated setup guide through model download, compatibility checking and call answering.
-
-[Commit range since 0.2.2](https://github.com/MichalMatu/ai-calls/compare/v0.2.2...main)
+- Pair Wireless ADB by notification code and start GSM audio from the app.
+- Guided Phone role, permissions, GSM audio, SIM, model download and compatibility checks.
+- English (default) or Polish UI and new conversations.
+- [Changes since 0.2.2](https://github.com/MichalMatu/ai-calls/compare/v0.2.2...main).
 
 ## Verified builds
 
-- `f438d52a` passed the full host gate. On S22+, the matching APK switched between both languages, passed both Gemma 4 E2B compatibility checks and restarted the GSM host in IDLE.
-- `1a4bec72` completed a fresh APK installation on S22+, Phone app role approval, pairing by notification, host startup and SIM selection.
-- Polish incoming GSM, encrypted notes and WAV segments were verified on 0.2.1.
-- PRs #78–#86 passed host tests and nine safe S22+ UI tests. That run covered navigation and settings.
-- The [screen map](architecture/UI_SCREEN_MAP.md) describes the Activity inventory.
+- f438d52a: host gate; S22+ bilingual UI, both Gemma 4 E2B checks, GSM host restart in IDLE.
+- 1a4bec72: fresh S22+ install, Phone role, notification pairing, host start and SIM.
+- v0.2.1: Polish incoming GSM, encrypted notes and WAV segments.
+- PRs #78–#86: host tests and nine safe S22+ UI navigation/settings tests. [Screen map](architecture/UI_SCREEN_MAP.md).
 
 ## First MVP release and QA scope
 
-[Download AI Calls 0.2.3 APK](https://github.com/MichalMatu/ai-calls/releases/download/v0.2.3/ai-calls-v0.2.3.apk) · [SHA-256 checksums](https://github.com/MichalMatu/ai-calls/releases/download/v0.2.3/SHA256SUMS.txt) · [Release notes](https://github.com/MichalMatu/ai-calls/releases/tag/v0.2.3). This is the regular GitHub MVP release, not a prerelease. The supported target is Samsung S22+ / Android 16.
+[APK](https://github.com/MichalMatu/ai-calls/releases/download/v0.2.3/ai-calls-v0.2.3.apk) · [SHA-256](https://github.com/MichalMatu/ai-calls/releases/download/v0.2.3/SHA256SUMS.txt) · [Release notes](https://github.com/MichalMatu/ai-calls/releases/tag/v0.2.3). Regular MVP release, not prerelease.
 
-Host tests, release packaging and signing checks cover 0.2.3. Physical S22+ acceptance described above is tied to earlier tested commits, and Polish real-call evidence comes from v0.2.1. A full authorized GSM call on the exact published v0.2.3 APK has not yet been separately recorded. Do not claim blanket Android compatibility or production-wide acceptance. Record Call/SIM, incoming audio, STOP/takeover and END_CALL after TTS against the exact distributed APK when completing further phone QA.
+Host tests, packaging and signing cover 0.2.3. Physical tests above concern earlier commits; real-call evidence is v0.2.1. Exact published 0.2.3 GSM call remains unqualified. Record Call/SIM, incoming audio, STOP/takeover and END_CALL after TTS; no blanket Android or production acceptance.
 
-The MVP keeps the prior Android Debug signing certificate for upgrade compatibility. This is not a dedicated production release key; move to a managed signing identity through a documented upgrade strategy. See the [release checklist](operations/DEVELOPMENT.md).
+Android Debug signer retained for upgrades; managed release signing needs an upgrade strategy. [Release checklist](operations/DEVELOPMENT.md). Defective v0.2.2 withdrawn; historical tag retained.
 
-The defective v0.2.2 release was withdrawn; its historical git tag is retained for traceability.
-
-[Telephony development priorities](modules/INCOMING_OUTGOING.md#development-priorities)
+[Telephony priorities](modules/INCOMING_OUTGOING.md#development-priorities).
 
 **Outside the MVP:** Shizuku, GitHub Actions, schedulers and `WRITE_SECURE_SETTINGS`.

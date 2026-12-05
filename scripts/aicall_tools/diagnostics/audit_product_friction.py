@@ -50,7 +50,7 @@ def audit(root: Path) -> list[str]:
         errors.append("AGENTS.md: current operating rules must remain the first heading")
     require("AGENTS.md", agents, "GSM only, without Shizuku")
     require("AGENTS.md", agents, "docs/PROJECT.md")
-    require("docs/PROJECT.md", project, "## Preview release work")
+    require("docs/PROJECT.md", project, "## First MVP release and QA scope")
     require("docs/PROJECT.md", project, "**Outside the MVP:**")
     require("docs/architecture/SECURITY.md", security, "CallCommitmentGate")
     require("docs/architecture/SECURITY.md", security, "FactDisclosurePolicy")
