@@ -1,0 +1,64 @@
+{
+  "allow_write": true,
+  "attempt_id": "02659dd1cd75b12d5817b125",
+  "command_timeout": 120,
+  "commands": [
+    {
+      "background_process_leak": false,
+      "captured_output_chars": 1502,
+      "command": "set -e\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = 0b335324093de84056c5f79143a6bf25fbc1143e\ntest \"$(git ls-remote origin refs/heads/main | cut -f1)\" = 0b335324093de84056c5f79143a6bf25fbc1143e\npython3 -B - <<'PY'\nfrom pathlib import Path\np=Path(\"AGENTS.md\")\ns=p.read_text()\nassert \"## QA workspace and storage policy\" not in s\np.write_text(s.rstrip()+\"\\n\"+\"\\n## QA workspace and storage policy\\n\\n- Reuse the registered managed checkout, compatible incremental build directories, host Gradle/package-manager stores and SDKs. Never create per-test checkout clones or archive full QA workspaces, including after failed tests; no copies of `.git`, dependency trees or reproducible builds as routine evidence.\\n- Keep exact source SHA, selected checks, outcome, necessary redacted diagnostics and unique unpublished work. Remove only disposable test outputs after descendants exit and durable evidence exists, regardless of outcome.\\n- Preserve explicitly authorized private call evidence, required releases and rollback state; keep personal data, WAV files and keys out of Git and logs. Do not clean active work or an owner's checkout.\\n- No additional cache manager, archive manager or scheduled cleanup service.\\n\")\nPY\ngit diff --check\ntest \"$(git diff --name-only)\" = AGENTS.md\ngit diff -- AGENTS.md\ngit add -- AGENTS.md\ngit commit -m \"docs: prohibit full QA workspace archives\"\ngit push origin HEAD:refs/heads/main\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = \"$(git ls-remote origin refs/heads/main | cut -f1)\"\ngit log -1 --format='PUBLISHED %H %s'",
+      "current_rss_mb": 3.3,
+      "elapsed_seconds": 1.07,
+      "exit_code": 1,
+      "idle_timed_out": false,
+      "memory_limit_mb": 1024,
+      "memory_limited": false,
+      "output": "diff --git a/AGENTS.md b/AGENTS.md\nindex 7656978f..d661e09e 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -6,3 +6,10 @@\n - Before work, check HEAD, worktree and the latest agent result. Preserve existing changes. QA: preflight → JVM/Lab → S22+ → SHA-pinned report.\n - For GSM, keep exact Call/SIM ownership, IDLE before install/host start, STOP/takeover, END_CALL after TTS and rollback. Real calls require consent.\n - Keep personal data, WAV and keys out of Git and logs. No `FLAG_SECURE` or unverified PASS.\n+\n+## QA workspace and storage policy\n+\n+- Reuse the registered managed checkout, compatible incremental build directories, host Gradle/package-manager stores and SDKs. Never create per-test checkout clones or archive full QA workspaces, including after failed tests; no copies of `.git`, dependency trees or reproducible builds as routine evidence.\n+- Keep exact source SHA, selected checks, outcome, necessary redacted diagnostics and unique unpublished work. Remove only disposable test outputs after descendants exit and durable evidence exists, regardless of outcome.\n+- Preserve explicitly authorized private call evidence, required releases and rollback state; keep personal data, WAV files and keys out of Git and logs. Do not clean active work or an owner's checkout.\n+- No additional cache manager, archive manager or scheduled cleanup service.\nBLOCKER_REGRESSION: docs/PROJECT.md: missing expected anti-friction wiring: ## Preview release work\nANTI_FRICTION=FAIL (1 known regressions)\n",
+      "output_policy": "stream",
+      "output_truncated": false,
+      "peak_rss_mb": 3.3,
+      "stage_index": 1,
+      "stage_name": "command-1",
+      "stage_phase": "commands",
+      "stage_total": 1,
+      "timed_out": false
+    }
+  ],
+  "daemon_version": "4.20.16",
+  "edits": {},
+  "failure_reason": "command_failed",
+  "finished_at": "2026-12-05T06:23:24.986354+00:00",
+  "git_diff": {
+    "elapsed_seconds": 0.07,
+    "exit_code": 0,
+    "output": ""
+  },
+  "git_status": {
+    "elapsed_seconds": 0.12,
+    "exit_code": 0,
+    "output": "M  AGENTS.md\n"
+  },
+  "id": "aicalls-qa-storage-policy-20261205-v1",
+  "idle_timeout": 90,
+  "memory_limit_mb": 1024,
+  "mode": "commands",
+  "publication_note": "unpublished workspace changes; publish or explicitly discard before reuse",
+  "stages": [
+    {
+      "elapsed_seconds": 1.07,
+      "outcome": "failed",
+      "stage_index": 1,
+      "stage_name": "command-1",
+      "stage_phase": "commands",
+      "stage_total": 1
+    }
+  ],
+  "started_at": "2026-12-05T06:23:22.488382+00:00",
+  "status": "failed",
+  "task_digest": "c8515e362f13e7db387f182ab83f2e3454d5bdaa619f15560563d3a6d5c5341d",
+  "task_timeout": 300,
+  "verification": [],
+  "work_branch": "main",
+  "workspace_preserved_in_place": true,
+  "workspace_publication_pending": true
+}
