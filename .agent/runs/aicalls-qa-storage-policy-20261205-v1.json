@@ -1,0 +1,13 @@
+{
+  "event": "task_finished",
+  "task_id": "aicalls-qa-storage-policy-20261205-v1",
+  "task_digest": "c8515e362f13e7db387f182ab83f2e3454d5bdaa619f15560563d3a6d5c5341d",
+  "status": "failed",
+  "failure_reason": "command_failed",
+  "finished_at": "2026-12-05T06:23:24.986354+00:00",
+  "attempt_id": "02659dd1cd75b12d5817b125",
+  "daemon_version": "4.20.16",
+  "daemon_pid": 60081,
+  "updated_at": "2026-12-05T06:23:25.035594+00:00",
+  "pid": 60081
+}
